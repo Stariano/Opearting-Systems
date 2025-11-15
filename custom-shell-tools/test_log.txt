@@ -1,0 +1,73 @@
+Test Suite for Scripter and mygrep
+-----------------------------------
+Test 1: Basic Command Execution (Scripter)
+Command: echo "Hello World"
+Expected Output: 'Hello World'
+Actual Output:   'Hello World'
+Result: PASS
+
+Test 2: Pipeline Execution (Scripter)
+Command: echo -e "line1\nline2\nline3" | grep line2 | wc -l
+Expected Output: '1'
+Actual Output:   '1'
+Result: PASS
+
+Test 3: Redirection Handling (Scripter)
+Expected Output File (output_redir.txt): 'Redirection Test Line 1Redirection Test Line 2'
+Actual Output File (output_redir.txt):   'Redirection Test Line 1Redirection Test Line 2'
+Result: PASS
+
+Test 4: Background Execution (Scripter)
+Background PID (should be a number): '86936'
+Foreground Output: 'Foreground Command'
+Result: PASS
+
+Test 5: Error Handling - Non-existent Command (Scripter)
+Error output:
+execvp: No such file or directory
+Result: PASS
+
+Test 6: Blank Line Handling (Scripter)
+Error output:
+Error: Empty line encountered
+Result: PASS
+
+Test 7: mygrep Basic Functionality
+Running: ./mygrep sample.txt 'search term'
+Expected: 'The search term is present in this line.'
+Actual:   'The search term is present in this line.'
+Result: PASS
+
+Test 8: mygrep Handling Long Lines
+Expected to find 'UNIQUE_SEARCH_TERM' in the output.
+Actual Output: '0a4eSrgiu2p0y21A27zO3UcbJQt1PzojyJD1sLl4G8mBSIHeDOAz9NOg3XKJ6YbzDaj9JgL0fs57KSfUUeVADzXDhc3lwbBQAyvAoVRKQ4cAoeEhy8og9fQQj6QNfVn8Ff7GDU0zK77FC2nmSU8dekUD3ZcaT7CH3HpAJJ jnmbp6ojpAdqwFxed49PivGaT qpYEA42iyLFusbqmAc9CqC42uiYisURngVOw4ZGMwnZ8YzAhUQQkRhqiDoN4NDhABiR2OB1JIKq3ui0nXQE4s4CpngLbSHtzJAcevnTlYRAHFFlCBpMHw4zZq57bdz5xCBVDIgaNvmrZwQU XgDc0JSflDZZDjhLL7jttLQddd4EOx7lY UNIQUE_SEARCH_TERM'
+Result: PASS
+
+Test 9a: mygrep with non-existent file
+Non-existent file test: PASS
+
+Test 9b: mygrep with no matching search term
+Expected: 'nomatchstring not found.'
+Actual:   'nomatchstring not found.'
+No-match test: PASS
+
+Test 10: Combined Advanced Integration Test
+Expected: 'Finished processing'
+Actual:   'Finished processingFinished processing'
+Result: FAIL
+
+Test 11: Stress Test - Generating large script with multiple commands
+Stress Test: FAIL
+
+Test 12: Concurrent Background Execution
+Background PIDs (should be 2 lines):
+87171
+87172
+Foreground Output: 'Concurrent Background Test'
+Result: PASS
+
+Test 13: Edge Cases - Special Characters and Whitespace
+Expected: 'hello world'
+Actual:   'hello world'
+Result: PASS
+
